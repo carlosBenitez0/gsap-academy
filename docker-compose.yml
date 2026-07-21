@@ -1,0 +1,16 @@
+services:
+  gsap-academy:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: gsap-academy
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - NEXT_TELEMETRY_DISABLED=1
+    stdin_open: true
+    tty: true
